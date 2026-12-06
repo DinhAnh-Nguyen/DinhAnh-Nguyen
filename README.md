@@ -1,5 +1,6 @@
 <a href="https://daniel-nguyen.dev">
   <picture>
+    <source media="(max-width: 767px)" srcset="assets/readme/heading-experience.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/readme/hero-light.svg?v=ee6c0ad4">
     <img alt="Daniel Nguyen, software engineer in Calgary." src="assets/readme/hero.svg?v=f2bbf434" width="100%">
   </picture>
