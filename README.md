@@ -6,10 +6,10 @@
 </a>
 
 <p>
-  <a href="https://daniel-nguyen.dev"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-site-light.svg?v=7a8ac28d"><img alt="daniel-nguyen.dev" src="assets/readme/btn-site.svg?v=7a8ac28d" width="24%"></picture></a>
-  <a href="https://daniel-nguyen.dev/DanielNguyen_Resume.pdf"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-resume-light.svg?v=f6051bcb"><img alt="Resume (PDF)" src="assets/readme/btn-resume.svg?v=0ecbf7cb" width="24%"></picture></a>
-  <a href="https://www.linkedin.com/in/dinhanh-nguyen/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-linkedin-light.svg?v=cf5af718"><img alt="LinkedIn" src="assets/readme/btn-linkedin.svg?v=bf3eb2bf" width="24%"></picture></a>
-  <a href="https://daniel-nguyen.dev/#contact"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-contact-light.svg?v=ee050af6"><img alt="Get in touch" src="assets/readme/btn-contact.svg?v=566b54a4" width="24%"></picture></a>
+  <a href="https://daniel-nguyen.dev"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-site-light.svg?v=4da395fc"><img alt="daniel-nguyen.dev" src="assets/readme/btn-site.svg?v=4da395fc" width="24%"></picture></a>
+  <a href="https://daniel-nguyen.dev/DanielNguyen_Resume.pdf"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-resume-light.svg?v=5d99a54f"><img alt="Resume (PDF)" src="assets/readme/btn-resume.svg?v=1cbeeb89" width="24%"></picture></a>
+  <a href="https://www.linkedin.com/in/dinhanh-nguyen/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-linkedin-light.svg?v=ecf538c4"><img alt="LinkedIn" src="assets/readme/btn-linkedin.svg?v=d37d862a" width="24%"></picture></a>
+  <a href="https://daniel-nguyen.dev/#contact"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-contact-light.svg?v=bee82459"><img alt="Get in touch" src="assets/readme/btn-contact.svg?v=795f888f" width="24%"></picture></a>
 </p>
 
 **Daniel Nguyen**, software engineer in Calgary, AB. I build web apps and AI-powered tools, from the 3D interface down to the database.
