@@ -1,17 +1,35 @@
-<h1 align="center">Hi 👋, I'm Daniel!</h1>
-<h3 align="center">A Web Developer with the mindset of becoming the best in the field</h3>
+<a href="https://daniel-nguyen.dev">
+  <img alt="Daniel Nguyen. Software engineer in Calgary building web apps and AI-powered tools, from the 3D interface down to the database. Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, GraphQL, three.js, Drizzle, Docker." src="assets/readme/hero.svg" width="100%">
+</a>
 
-
-- 🌱 I’m currently learning **reactjs**
-
-- 📫 How to reach me **dinhanhnguyen.work@gmail.com**
-
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/https://www.linkedin.com/in/dinhanh-nguyen/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="https://www.linkedin.com/in/dinhanh-nguyen/" height="30" width="40" /></a>
-<a href="https://stackoverflow.com/users/23390838" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/stack-overflow.svg" alt="23390838" height="30" width="40" /></a>
-<a href="https://www.hackerrank.com/@dinhanh_nguyen01" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/hackerrank.svg" alt="@dinhanh_nguyen01" height="30" width="40" /></a>
+<p align="center">
+  <a href="https://daniel-nguyen.dev"><img alt="daniel-nguyen.dev" src="assets/readme/btn-site.svg" height="44"></a>
+  <a href="https://daniel-nguyen.dev/DanielNguyen_Resume.pdf"><img alt="Resume (PDF)" src="assets/readme/btn-resume.svg" height="44"></a>
+  <a href="https://www.linkedin.com/in/dinhanh-nguyen/"><img alt="LinkedIn" src="assets/readme/btn-linkedin.svg" height="44"></a>
+  <a href="https://daniel-nguyen.dev/#contact"><img alt="Get in touch" src="assets/readme/btn-contact.svg" height="44"></a>
 </p>
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cs/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" alt="csharp" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://dotnet.microsoft.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/dot-net/dot-net-original-wordmark.svg" alt="dotnet" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.oracle.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" alt="oracle" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> </p>
+<br>
+
+<img alt="01 / 02. Selected work." src="assets/readme/heading-work.svg" width="100%">
+<a href="https://daniel-nguyen.dev/projects/connecton/">
+  <img alt="Connecton, 2026-10: a 3D isometric city where every person you care about lives in a house. It remembers their birthdays, favorites and wishes, reminds you in time and drafts the message. React 19, three.js, Supabase, Tailwind, PWA, Gemini." src="assets/readme/card-connecton.svg" width="100%">
+</a>
+<a href="https://daniel-nguyen.dev/projects/impact-tracker/">
+  <img alt="Impact Tracker, 2026-09: a webhook service that turns Linear tickets and merged GitHub pull requests into a Postgres record of what a team shipped. TypeScript, Express 5, Drizzle ORM, PostgreSQL, webhooks." src="assets/readme/card-impact-tracker.svg" width="100%">
+</a>
+
+<br>
+<br>
+
+<img alt="02 / 02. Experience." src="assets/readme/heading-experience.svg" width="100%">
+<a href="https://daniel-nguyen.dev/#experience">
+  <img alt="Software Developer at Webvar/MaxTech, 2025-08 to 2026-10. Front-end Developer at Empowered Futures, 2025-02 to 2025-08. Full-stack Developer at New Idea Machine, 2024-11 to 2025-07. Web Developer at Inclucity Calgary, 2024-08 to 2025-01." src="assets/readme/experience.svg" width="100%">
+</a>
+
+<br>
+<br>
+
+<p align="center">
+  <sub>Set in Geist Mono, same as <a href="https://daniel-nguyen.dev">daniel-nguyen.dev</a> · drawn by <a href=".github/readme">.github/readme</a></sub>
+</p>
