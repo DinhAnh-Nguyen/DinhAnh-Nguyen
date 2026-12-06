@@ -122,11 +122,10 @@ function drawHead(file, { n, of, title }) {
   const lw = nw + measure(tail, lab);
   const parts = [
     rect(0, 0, W, H, `fill="${bg}"`),
-    crosses(W, H, fg),
-    d.text(num, { ...lab, weight: "semibold", x: 48, y: 60, fill: C.mark }),
-    d.text(tail, { ...lab, x: 48 + nw, y: 60, fill: muted }),
-    line(48 + lw + 16, 55.5, 952, 55.5, C.rule),
-    d.text(title.toUpperCase(), { x: 44, y: 136, size: 64, weight: "semibold", track: -0.035, fill: fg }),
+    d.text(num, { ...lab, weight: "semibold", x: 0, y: 60, fill: C.mark }),
+    d.text(tail, { ...lab, x: nw, y: 60, fill: muted }),
+    line(lw + 16, 55.5, W, 55.5, C.rule),
+    d.text(title.toUpperCase(), { x: -4, y: 136, size: 64, weight: "semibold", track: -0.035, fill: fg }),
   ];
   save(file, d.render(parts.join("")));
 }
@@ -193,17 +192,17 @@ function pipeline(d, x0, y0) {
 function drawCard(p, i) {
   const H = 252;
   const d = new Doc(W, H, `${p.title} project card`);
-  const parts = [rect(0, 0, W, H, `fill="${C.bg}"`), line(48, H - 0.5, 952, H - 0.5, C.rule)];
-  parts.push(d.text(p.added, { x: 48, y: 62, size: 13, track: 0.06, fill: C.mark }));
-  parts.push(d.text(p.title.toUpperCase(), { x: 196, y: 70, size: 40, weight: "semibold", track: -0.02, fill: C.fg }));
-  parts.push(arrow(626, 42, 24, C.fg, 2.5));
+  const parts = [rect(0, 0, W, H, `fill="${C.bg}"`), line(0, H - 0.5, W, H - 0.5, C.rule)];
+  parts.push(d.text(p.added, { x: 0, y: 62, size: 13, track: 0.06, fill: C.mark }));
+  parts.push(d.text(p.title.toUpperCase(), { x: 148, y: 70, size: 40, weight: "semibold", track: -0.02, fill: C.fg }));
+  parts.push(arrow(600, 42, 24, C.fg, 2.5));
   // only a label: the description and stack are README text, so they appear once
   const cta = { size: 12, track: 0.08, weight: "medium" };
-  parts.push(d.text("CASE STUDY", { ...cta, x: 198, y: 112, fill: C.muted }));
-  parts.push(arrow(198 + measure("CASE STUDY", cta) + 10, 103, 9, C.muted, 1.4));
+  parts.push(d.text("CASE STUDY", { ...cta, x: 150, y: 112, fill: C.muted }));
+  parts.push(arrow(150 + measure("CASE STUDY", cta) + 10, 103, 9, C.muted, 1.4));
 
   // figure plate
-  const fx = 690, fy = 24, fw = 262, fh = 204;
+  const fx = W - 262 - 1, fy = 24, fw = 262, fh = 204;
   parts.push(rect(fx, fy, fw, fh, `fill="${T.plate}" stroke="${T.ink}" stroke-width="1.4"`));
   parts.push(d.text(`FIG. ${String(i + 1).padStart(2, "0")}`, { x: fx + 12, y: fy + 20, size: 10, track: 0.08, fill: T.mutedInk }));
   parts.push(p.figure === "city" ? city(d, fx + fw / 2, fy + 74) : pipeline(d, fx + 15, fy + 36));
