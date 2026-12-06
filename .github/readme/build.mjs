@@ -2,13 +2,19 @@
 // Run: npm install && npm run build
 import { mkdirSync, writeFileSync } from "node:fs";
 import { Doc, T, W, measure, wrap, cross, crosses, arrow, rect, line } from "./lib.mjs";
-import { hero, buttons, projects, experience } from "./content.mjs";
+import { hero, buttons, projects } from "./content.mjs";
 
 const out = new URL("../../assets/readme/", import.meta.url);
 mkdirSync(out, { recursive: true });
-const save = (name, svg) => writeFileSync(new URL(`${name}.svg`, out), svg);
+const save = (name, svg) => writeFileSync(new URL(`${name}${SUFFIX}.svg`, out), svg);
 
 const MONO = `font-family="Geist Mono, ui-monospace, Consolas, monospace"`;
+// one variant per GitHub theme, on GitHub's own page colors so panels sit flush
+const THEMES = {
+  dark: { bg: "#0d1117", fg: T.paper, muted: T.muted, mark: T.lit, rule: T.ruleDark },
+  light: { bg: "#ffffff", fg: T.ink, muted: T.mutedInk, mark: T.accent, rule: T.ruleLight },
+};
+let C = THEMES.dark, SUFFIX = "";
 const NO_MOTION = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}";
 
 // ---------------------------------------------------------------- hero
@@ -16,7 +22,7 @@ const NO_MOTION = "@media (prefers-reduced-motion: reduce){*{animation:none!impo
 function drawHero() {
   const H = 504;
   const d = new Doc(W, H, `Daniel Nguyen. ${hero.tagline}`);
-  const parts = [rect(0, 0, W, H, `fill="${T.ink}"`)];
+  const parts = [rect(0, 0, W, H, `fill="${C.bg}"`)];
 
   // faint code behind everything, like the site's backdrop
   const code = [
@@ -45,34 +51,34 @@ function drawHero() {
   const back = code
     .map((l, i) => (l ? `<text x="560" y="${96 + i * 17}">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text>` : ""))
     .join("");
-  parts.push(`<g ${MONO} font-size="11" fill="${T.paper}" opacity=".07" xml:space="preserve">${back}</g>`);
+  parts.push(`<g ${MONO} font-size="11" fill="${C.fg}" opacity=".07" xml:space="preserve">${back}</g>`);
 
   // frame
-  parts.push(line(0, 64, W, 64, T.ruleDark), line(0, 456, W, 456, T.ruleDark));
-  parts.push(cross(24, 64, T.paper), cross(976, 64, T.paper), cross(24, 456, T.paper), cross(976, 456, T.paper));
+  parts.push(line(0, 64, W, 64, C.rule), line(0, 456, W, 456, C.rule));
+  parts.push(cross(24, 64, C.fg), cross(976, 64, C.fg), cross(24, 456, C.fg), cross(976, 456, C.fg));
 
   // top bar
-  parts.push(d.text("DN", { x: 48, y: 42, size: 15, weight: "semibold", track: 0.06, fill: T.paper }));
-  parts.push(d.text("_", { x: 48 + measure("DN", { size: 15, weight: "semibold", track: 0.06 }) + 1, y: 42, size: 15, weight: "semibold", fill: T.lit, cls: "cur" }));
-  parts.push(d.text("DANIEL-NGUYEN.DEV", { x: 952, y: 41, size: 12, track: 0.08, fill: T.muted, anchor: "end" }));
+  parts.push(d.text("DN", { x: 48, y: 42, size: 15, weight: "semibold", track: 0.06, fill: C.fg }));
+  parts.push(d.text("_", { x: 48 + measure("DN", { size: 15, weight: "semibold", track: 0.06 }) + 1, y: 42, size: 15, weight: "semibold", fill: C.mark, cls: "cur" }));
+  parts.push(d.text("DANIEL-NGUYEN.DEV", { x: 952, y: 41, size: 12, track: 0.08, fill: C.muted, anchor: "end" }));
 
   // eyebrow, name, tagline
-  parts.push(d.text(hero.eyebrow, { x: 48, y: 118, size: 14, fill: T.muted }));
-  parts.push(d.text("_", { x: 48 + measure(hero.eyebrow, { size: 14 }) + 2, y: 118, size: 14, fill: T.lit, cls: "cur" }));
-  const name = { size: 100, weight: "semibold", track: -0.035, fill: T.paper };
+  parts.push(d.text(hero.eyebrow, { x: 48, y: 118, size: 14, fill: C.muted }));
+  parts.push(d.text("_", { x: 48 + measure(hero.eyebrow, { size: 14 }) + 2, y: 118, size: 14, fill: C.mark, cls: "cur" }));
+  const name = { size: 100, weight: "semibold", track: -0.035, fill: C.fg };
   parts.push(d.text(hero.first, { ...name, x: 44, y: 226 }));
   parts.push(d.text(hero.last, { ...name, x: 44, y: 321 }));
-  wrap(hero.tagline, 500, { size: 15 }).forEach((l, i) => parts.push(d.text(l, { x: 48, y: 372 + i * 24, size: 15, fill: T.paper, opacity: 0.88 })));
+  wrap(hero.tagline, 500, { size: 15 }).forEach((l, i) => parts.push(d.text(l, { x: 48, y: 372 + i * 24, size: 15, fill: C.fg, opacity: 0.88 })));
 
   // spec table, like the site's .spec tables
   const sx = 600, sy = 106, sw = 352, rh = 44, th = 104;
-  parts.push(rect(sx, sy, sw, rh * hero.spec.length, `fill="${T.ink}" stroke="${T.paper}" stroke-opacity=".5"`));
-  parts.push(line(sx + th, sy, sx + th, sy + rh * hero.spec.length, T.paper, 1, 0.5));
+  parts.push(rect(sx, sy, sw, rh * hero.spec.length, `fill="${C.bg}" stroke="${C.fg}" stroke-opacity=".5"`));
+  parts.push(line(sx + th, sy, sx + th, sy + rh * hero.spec.length, C.fg, 1, 0.5));
   hero.spec.forEach(([k, v], i) => {
     const y = sy + i * rh;
-    if (i) parts.push(line(sx, y, sx + sw, y, T.paper, 1, 0.5));
-    parts.push(d.text(k.toUpperCase(), { x: sx + 14, y: y + 27, size: 11, track: 0.06, fill: T.muted }));
-    parts.push(d.text(v, { x: sx + th + 14, y: y + 27, size: 13, fill: T.paper }));
+    if (i) parts.push(line(sx, y, sx + sw, y, C.fg, 1, 0.5));
+    parts.push(d.text(k.toUpperCase(), { x: sx + 14, y: y + 27, size: 11, track: 0.06, fill: C.muted }));
+    parts.push(d.text(v, { x: sx + th + 14, y: y + 27, size: 13, fill: C.fg }));
   });
 
   // ticker band
@@ -82,9 +88,9 @@ function drawHero() {
   const seq = [];
   for (const item of hero.ticker) {
     const label = item.toUpperCase();
-    seq.push(d.text(label, { ...tick, x: tx, y: 485, fill: T.paper }));
+    seq.push(d.text(label, { ...tick, x: tx, y: 485, fill: C.fg }));
     tx += measure(label, tick) + tick.track * tick.size;
-    seq.push(d.text(sep, { ...tick, x: tx, y: 485, fill: T.muted }));
+    seq.push(d.text(sep, { ...tick, x: tx, y: 485, fill: C.muted }));
     tx += measure(sep, tick) + tick.track * tick.size;
   }
   const seqW = Math.round(tx);
@@ -107,19 +113,19 @@ function drawButtons() {
     const tw = measure(label, t);
     const w = Math.ceil(22 + tw + 12 + 10 + 20), h = 44;
     const d = new Doc(w, h, b.label);
-    const fg = T.paper;
+    const fg = b.primary ? T.paper : C.fg;
     const box = b.primary
       ? rect(0, 0, w, h, `fill="${T.accent}"`)
-      : rect(0.75, 0.75, w - 1.5, h - 1.5, `fill="${T.ink}" stroke="${T.paper}" stroke-width="1.5"`);
+      : rect(0.75, 0.75, w - 1.5, h - 1.5, `fill="${C.bg}" stroke="${C.fg}" stroke-width="1.5"`);
     save(b.file, d.render(box + d.text(label, { ...t, x: 22, y: 27, fill: fg }) + arrow(22 + tw + 12, 17, 10, fg, 1.6)));
   }
 }
 
 // ---------------------------------------------------------------- section heads
 
-function drawHead(file, { n, of, title, dark }) {
+function drawHead(file, { n, of, title }) {
   const H = 168;
-  const bg = dark ? T.ink : T.paper, fg = dark ? T.paper : T.ink, muted = dark ? T.muted : T.mutedInk;
+  const bg = C.bg, fg = C.fg, muted = C.muted;
   const d = new Doc(W, H, title);
   const lab = { size: 13, track: 0.08 };
   const num = String(n).padStart(2, "0");
@@ -129,9 +135,9 @@ function drawHead(file, { n, of, title, dark }) {
   const parts = [
     rect(0, 0, W, H, `fill="${bg}"`),
     crosses(W, H, fg),
-    d.text(num, { ...lab, weight: "semibold", x: 48, y: 60, fill: dark ? T.lit : T.accent }),
+    d.text(num, { ...lab, weight: "semibold", x: 48, y: 60, fill: C.mark }),
     d.text(tail, { ...lab, x: 48 + nw, y: 60, fill: muted }),
-    line(48 + lw + 16, 55.5, 952, 55.5, dark ? T.ruleDark : T.ruleLight),
+    line(48 + lw + 16, 55.5, 952, 55.5, C.rule),
     d.text(title.toUpperCase(), { x: 44, y: 136, size: 64, weight: "semibold", track: -0.035, fill: fg }),
   ];
   save(file, d.render(parts.join("")));
@@ -199,14 +205,14 @@ function pipeline(d, x0, y0) {
 function drawCard(p, i) {
   const H = 252;
   const d = new Doc(W, H, `${p.title}: ${p.summary}`);
-  const parts = [rect(0, 0, W, H, `fill="${T.paper}"`), line(48, H - 0.5, 952, H - 0.5, T.ruleLight)];
-  parts.push(d.text(p.added, { x: 48, y: 62, size: 13, track: 0.06, fill: T.accent }));
-  parts.push(d.text(p.title.toUpperCase(), { x: 196, y: 70, size: 40, weight: "semibold", track: -0.02, fill: T.ink }));
-  parts.push(arrow(626, 42, 24, T.ink, 2.5));
+  const parts = [rect(0, 0, W, H, `fill="${C.bg}"`), line(48, H - 0.5, 952, H - 0.5, C.rule)];
+  parts.push(d.text(p.added, { x: 48, y: 62, size: 13, track: 0.06, fill: C.mark }));
+  parts.push(d.text(p.title.toUpperCase(), { x: 196, y: 70, size: 40, weight: "semibold", track: -0.02, fill: C.fg }));
+  parts.push(arrow(626, 42, 24, C.fg, 2.5));
   const lines = wrap(p.summary, 440, { size: 14 });
-  lines.forEach((l, j) => parts.push(d.text(l, { x: 198, y: 108 + j * 23, size: 14, fill: T.body })));
+  lines.forEach((l, j) => parts.push(d.text(l, { x: 198, y: 108 + j * 23, size: 14, fill: C.fg, opacity: 0.85 })));
   const meta = `${p.year}  ${p.stack.join(" / ")}`;
-  wrap(meta, 440, { size: 12 }).forEach((l, j) => parts.push(d.text(l, { x: 198, y: 108 + lines.length * 23 + 18 + j * 19, size: 12, fill: T.mutedInk })));
+  wrap(meta, 440, { size: 12 }).forEach((l, j) => parts.push(d.text(l, { x: 198, y: 108 + lines.length * 23 + 18 + j * 19, size: 12, fill: C.muted })));
 
   // figure plate
   const fx = 690, fy = 24, fw = 262, fh = 204;
@@ -216,31 +222,13 @@ function drawCard(p, i) {
   save(p.file, d.render(parts.join("")));
 }
 
-// ---------------------------------------------------------------- experience
-
-function drawExperience() {
-  const body = { size: 13 };
-  const rows = experience.map((e) => ({ ...e, lines: wrap(e.what, 680, body) }));
-  const rowH = (r) => 92 + r.lines.length * 21;
-  const H = rows.reduce((n, r) => n + rowH(r), 0) + 32;
-  const d = new Doc(W, H, `Experience: ${experience.map((e) => `${e.title} at ${e.where}, ${e.when}`).join("; ")}`);
-  const parts = [rect(0, 0, W, H, `fill="${T.ink}"`), crosses(W, H, T.paper)];
-  let y = 8;
-  rows.forEach((r, i) => {
-    if (i) parts.push(line(48, y + 0.5, 952, y + 0.5, T.ruleDark));
-    parts.push(d.text(r.when, { x: 48, y: y + 44, size: 12, track: 0.04, fill: T.lit }));
-    parts.push(d.text(r.title.toUpperCase(), { x: 260, y: y + 46, size: 24, weight: "semibold", track: -0.01, fill: T.paper }));
-    parts.push(d.text(r.where, { x: 260, y: y + 70, size: 12, fill: T.muted }));
-    r.lines.forEach((l, j) => parts.push(d.text(l, { ...body, x: 260, y: y + 98 + j * 21, fill: T.paper, opacity: 0.88 })));
-    y += rowH(r);
-  });
-  save("experience", d.render(parts.join("")));
+for (const [name, theme] of Object.entries(THEMES)) {
+  C = theme;
+  SUFFIX = name === "dark" ? "" : "-light";
+  drawHero();
+  drawButtons();
+  drawHead("heading-work", { n: 1, of: 2, title: "Selected work" });
+  drawHead("heading-experience", { n: 2, of: 2, title: "Experience" });
+  projects.forEach(drawCard);
 }
-
-drawHero();
-drawButtons();
-drawHead("heading-work", { n: 1, of: 2, title: "Selected work", dark: false });
-drawHead("heading-experience", { n: 2, of: 2, title: "Experience", dark: true });
-projects.forEach(drawCard);
-drawExperience();
-console.log("drew", 1 + buttons.length + 2 + projects.length + 1, "images into assets/readme/");
+console.log("drew", 2 * (1 + buttons.length + 2 + projects.length), "images into assets/readme/");

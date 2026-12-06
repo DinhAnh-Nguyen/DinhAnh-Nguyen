@@ -28,6 +28,11 @@ for (const tag of imgs) {
   }
 }
 
+// every light-theme <source> must exist too
+for (const [, src] of readme.matchAll(/srcset="([^"]+)"/g)) {
+  if (!existsSync(new URL(src, root))) problems.push(`${src}: file missing (run npm run build)`);
+}
+
 for (const [, href] of readme.matchAll(/href="([^"]+)"/g)) {
   if (!/^(https:|mailto:|#)/.test(href) && !existsSync(new URL(href, root))) problems.push(`link to missing path: ${href}`);
 }
