@@ -10,10 +10,10 @@ export const hero = {
 };
 
 export const buttons = [
-  { file: "btn-site", label: "daniel-nguyen.dev", href: SITE, primary: true },
-  { file: "btn-resume", label: "Resume", href: `${SITE}/DanielNguyen_Resume.pdf` },
-  { file: "btn-linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/dinhanh-nguyen/" },
-  { file: "btn-contact", label: "Get in touch", href: `${SITE}/#contact` },
+  { file: "btn-site", label: "daniel-nguyen.dev", short: "Site", href: SITE, primary: true },
+  { file: "btn-resume", label: "Resume", short: "Resume", href: `${SITE}/DanielNguyen_Resume.pdf` },
+  { file: "btn-linkedin", label: "LinkedIn", short: "LinkedIn", href: "https://www.linkedin.com/in/dinhanh-nguyen/" },
+  { file: "btn-contact", label: "Get in touch", short: "Contact", href: `${SITE}/#contact` },
 ];
 
 export const projects = [
