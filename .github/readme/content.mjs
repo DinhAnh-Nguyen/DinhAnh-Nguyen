@@ -1,4 +1,4 @@
-// Everything the images say. Facts come from daniel-nguyen.dev; keep them in step with it.
+// Everything the images say (the README text repeats it; keep both in step). Facts come from daniel-nguyen.dev; keep them in step with it.
 
 export const SITE = "https://daniel-nguyen.dev";
 
@@ -47,29 +47,3 @@ export const projects = [
   },
 ];
 
-export const experience = [
-  {
-    when: "2025-08 / 2026-10",
-    title: "Software Developer",
-    where: "Webvar/MaxTech, Calgary, AB",
-    what: "Led the ground-up build of Helm, a multi-tenant security control plane on CrowdStrike Falcon, with React 19, Hono, tRPC 11 and Drizzle. Merged 250+ pull requests in a two-month launch window.",
-  },
-  {
-    when: "2025-02 / 2025-08",
-    title: "Front-end Developer",
-    where: "Empowered Futures, Calgary, AB",
-    what: "Turned wireframes into accessible React components, raising accessibility scores to 98%. Tuned queries with GraphQL and Prisma and containerized the app with Docker.",
-  },
-  {
-    when: "2024-11 / 2025-07",
-    title: "Full-stack Developer",
-    where: "New Idea Machine, Calgary, AB",
-    what: "Built a real-time contractor management system with React and Firebase, and a reusable component library that improved frontend performance by 30%.",
-  },
-  {
-    when: "2024-08 / 2025-01",
-    title: "Web Developer",
-    where: "Inclucity Calgary, Calgary, AB",
-    what: "Redesigned the organization's website for mobile and cross-browser support, to WCAG accessibility standards.",
-  },
-];
