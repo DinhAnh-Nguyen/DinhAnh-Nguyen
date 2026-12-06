@@ -95,20 +95,21 @@ function drawHero() {
 // ---------------------------------------------------------------- buttons
 
 function drawButtons() {
-  // all four share one size so the row spreads evenly at width="24%" in the README
-  const w = 240, h = 56;
+  // each image is a quarter of the row (250); the 241-wide box shifts 3px per slot so
+  // the outer edges meet the text edges and the gaps stay equal at width="25%"
+  const S = 250, w = 241, h = 56;
   const t = { size: 16, track: 0.06, weight: "medium" };
-  for (const b of buttons) {
+  buttons.forEach((b, i) => {
     const label = b.label.toUpperCase();
     const tw = measure(label, t);
     const x0 = (w - (tw + 14 + 12)) / 2; // centre label + arrow
-    const d = new Doc(w, h, b.label);
+    const d = new Doc(S, h, b.label);
     const fg = b.primary ? T.paper : C.fg;
     const box = b.primary
-      ? rect(0, 0, w, h, `fill="${T.accent}"`)
+      ? rect(0.75, 0.75, w - 1.5, h - 1.5, `fill="${T.accent}" stroke="${T.accent}" stroke-width="1.5"`)
       : rect(0.75, 0.75, w - 1.5, h - 1.5, `fill="${C.bg}" stroke="${C.fg}" stroke-width="1.5"`);
-    save(b.file, d.render(box + d.text(label, { ...t, x: x0, y: 34, fill: fg }) + arrow(x0 + tw + 14, 22, 12, fg, 1.8)));
-  }
+    save(b.file, d.render(`<g transform="translate(${i * 3} 0)">` + box + d.text(label, { ...t, x: x0, y: 34, fill: fg }) + arrow(x0 + tw + 14, 22, 12, fg, 1.8) + "</g>"));
+  });
 }
 
 // ---------------------------------------------------------------- section heads
@@ -262,20 +263,21 @@ function drawHeroPhone() {
 }
 
 function drawButtonsPhone() {
-  // same 240-wide box as desktop (the README fixes the width), taller, with short labels
-  const w = 240, h = 104;
+  // each image is a quarter of the row (250); the 241-wide box shifts 3px per slot so
+  // the outer edges meet the text edges and the gaps stay equal at width="25%"
+  const S = 250, w = 241, h = 104;
   const t = { size: 30, track: 0.04, weight: "medium" };
-  for (const b of buttons) {
+  buttons.forEach((b, i) => {
     const label = b.short.toUpperCase();
     const tw = measure(label, t);
     const x0 = (w - (tw + 14 + 20)) / 2;
-    const d = new Doc(w, h, b.label);
+    const d = new Doc(S, h, b.label);
     const fg = b.primary ? T.paper : C.fg;
     const box = b.primary
-      ? rect(0, 0, w, h, `fill="${T.accent}"`)
+      ? rect(1.5, 1.5, w - 3, h - 3, `fill="${T.accent}" stroke="${T.accent}" stroke-width="3"`)
       : rect(1.5, 1.5, w - 3, h - 3, `fill="${C.bg}" stroke="${C.fg}" stroke-width="3"`);
-    save(b.file, d.render(box + d.text(label, { ...t, x: x0, y: 63, fill: fg }) + arrow(x0 + tw + 14, 42, 20, fg, 3)));
-  }
+    save(b.file, d.render(`<g transform="translate(${i * 3} 0)">` + box + d.text(label, { ...t, x: x0, y: 63, fill: fg }) + arrow(x0 + tw + 14, 42, 20, fg, 3) + "</g>"));
+  });
 }
 
 function drawHeadPhone(file, { n, of, title }) {
