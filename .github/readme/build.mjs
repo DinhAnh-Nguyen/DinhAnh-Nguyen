@@ -20,8 +20,8 @@ const NO_MOTION = "@media (prefers-reduced-motion: reduce){*{animation:none!impo
 // ---------------------------------------------------------------- hero
 
 function drawHero() {
-  const H = 504;
-  const d = new Doc(W, H, `Daniel Nguyen. ${hero.tagline}`);
+  const H = 416;
+  const d = new Doc(W, H, "Daniel Nguyen, software engineer");
   const parts = [rect(0, 0, W, H, `fill="${C.bg}"`)];
 
   // faint code behind everything, like the site's backdrop
@@ -49,37 +49,25 @@ function drawHero() {
     "}));",
   ];
   const back = code
-    .map((l, i) => (l ? `<text x="560" y="${96 + i * 17}">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text>` : ""))
+    .map((l, i) => (l && 96 + i * 17 < 356 ? `<text x="560" y="${96 + i * 17}">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text>` : ""))
     .join("");
   parts.push(`<g ${MONO} font-size="11" fill="${C.fg}" opacity=".07" xml:space="preserve">${back}</g>`);
 
   // frame
-  parts.push(line(0, 64, W, 64, C.rule), line(0, 456, W, 456, C.rule));
-  parts.push(cross(24, 64, C.fg), cross(976, 64, C.fg), cross(24, 456, C.fg), cross(976, 456, C.fg));
+  parts.push(line(0, 64, W, 64, C.rule), line(0, 368, W, 368, C.rule));
+  parts.push(cross(24, 64, C.fg), cross(976, 64, C.fg), cross(24, 368, C.fg), cross(976, 368, C.fg));
 
   // top bar
   parts.push(d.text("DN", { x: 48, y: 42, size: 15, weight: "semibold", track: 0.06, fill: C.fg }));
   parts.push(d.text("_", { x: 48 + measure("DN", { size: 15, weight: "semibold", track: 0.06 }) + 1, y: 42, size: 15, weight: "semibold", fill: C.mark, cls: "cur" }));
   parts.push(d.text("DANIEL-NGUYEN.DEV", { x: 952, y: 41, size: 12, track: 0.08, fill: C.muted, anchor: "end" }));
 
-  // eyebrow, name, tagline
+  // eyebrow and name
   parts.push(d.text(hero.eyebrow, { x: 48, y: 118, size: 14, fill: C.muted }));
   parts.push(d.text("_", { x: 48 + measure(hero.eyebrow, { size: 14 }) + 2, y: 118, size: 14, fill: C.mark, cls: "cur" }));
   const name = { size: 100, weight: "semibold", track: -0.035, fill: C.fg };
   parts.push(d.text(hero.first, { ...name, x: 44, y: 226 }));
   parts.push(d.text(hero.last, { ...name, x: 44, y: 321 }));
-  wrap(hero.tagline, 500, { size: 15 }).forEach((l, i) => parts.push(d.text(l, { x: 48, y: 372 + i * 24, size: 15, fill: C.fg, opacity: 0.88 })));
-
-  // spec table, like the site's .spec tables
-  const sx = 600, sy = 106, sw = 352, rh = 44, th = 104;
-  parts.push(rect(sx, sy, sw, rh * hero.spec.length, `fill="${C.bg}" stroke="${C.fg}" stroke-opacity=".5"`));
-  parts.push(line(sx + th, sy, sx + th, sy + rh * hero.spec.length, C.fg, 1, 0.5));
-  hero.spec.forEach(([k, v], i) => {
-    const y = sy + i * rh;
-    if (i) parts.push(line(sx, y, sx + sw, y, C.fg, 1, 0.5));
-    parts.push(d.text(k.toUpperCase(), { x: sx + 14, y: y + 27, size: 11, track: 0.06, fill: C.muted }));
-    parts.push(d.text(v, { x: sx + th + 14, y: y + 27, size: 13, fill: C.fg }));
-  });
 
   // ticker band
   const tick = { size: 12, track: 0.08 };
@@ -88,13 +76,13 @@ function drawHero() {
   const seq = [];
   for (const item of hero.ticker) {
     const label = item.toUpperCase();
-    seq.push(d.text(label, { ...tick, x: tx, y: 485, fill: C.fg }));
+    seq.push(d.text(label, { ...tick, x: tx, y: 397, fill: C.fg }));
     tx += measure(label, tick) + tick.track * tick.size;
-    seq.push(d.text(sep, { ...tick, x: tx, y: 485, fill: C.muted }));
+    seq.push(d.text(sep, { ...tick, x: tx, y: 397, fill: C.muted }));
     tx += measure(sep, tick) + tick.track * tick.size;
   }
   const seqW = Math.round(tx);
-  parts.push(`<clipPath id="band"><rect x="0" y="457" width="${W}" height="47"/></clipPath>`);
+  parts.push(`<clipPath id="band"><rect x="0" y="369" width="${W}" height="47"/></clipPath>`);
   parts.push(`<g clip-path="url(#band)"><g class="tick"><g>${seq.join("")}</g><g transform="translate(${seqW} 0)">${seq.join("")}</g><g transform="translate(${seqW * 2} 0)">${seq.join("")}</g></g></g>`);
 
   d.css =
@@ -204,15 +192,15 @@ function pipeline(d, x0, y0) {
 
 function drawCard(p, i) {
   const H = 252;
-  const d = new Doc(W, H, `${p.title}: ${p.summary}`);
+  const d = new Doc(W, H, `${p.title} project card`);
   const parts = [rect(0, 0, W, H, `fill="${C.bg}"`), line(48, H - 0.5, 952, H - 0.5, C.rule)];
   parts.push(d.text(p.added, { x: 48, y: 62, size: 13, track: 0.06, fill: C.mark }));
   parts.push(d.text(p.title.toUpperCase(), { x: 196, y: 70, size: 40, weight: "semibold", track: -0.02, fill: C.fg }));
   parts.push(arrow(626, 42, 24, C.fg, 2.5));
-  const lines = wrap(p.summary, 440, { size: 14 });
-  lines.forEach((l, j) => parts.push(d.text(l, { x: 198, y: 108 + j * 23, size: 14, fill: C.fg, opacity: 0.85 })));
-  const meta = `${p.year}  ${p.stack.join(" / ")}`;
-  wrap(meta, 440, { size: 12 }).forEach((l, j) => parts.push(d.text(l, { x: 198, y: 108 + lines.length * 23 + 18 + j * 19, size: 12, fill: C.muted })));
+  // only a label: the description and stack are README text, so they appear once
+  const cta = { size: 12, track: 0.08, weight: "medium" };
+  parts.push(d.text("CASE STUDY", { ...cta, x: 198, y: 112, fill: C.muted }));
+  parts.push(arrow(198 + measure("CASE STUDY", cta) + 10, 103, 9, C.muted, 1.4));
 
   // figure plate
   const fx = 690, fy = 24, fw = 262, fh = 204;
