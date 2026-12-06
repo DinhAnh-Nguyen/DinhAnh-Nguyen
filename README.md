@@ -45,7 +45,7 @@ Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, Graph
   <img alt="02 / 02. Experience." src="assets/readme/heading-experience.svg?v=53807319" width="100%">
 </picture>
 
-| When | Role |
+| When<br><picture><source media="(max-width: 767px)" srcset="assets/readme/spacer-when-m.svg?v=caaad8bd"><img alt="" src="assets/readme/spacer-when.svg?v=e1d6674d"></picture> | Role |
 | --- | --- |
 | 2025&#8209;08&nbsp;to 2026&#8209;10 | **Software Developer**, Webvar/MaxTech, Calgary, AB<br>Led the ground-up build of Helm, a multi-tenant security control plane on CrowdStrike Falcon, with React 19, Hono, tRPC 11 and Drizzle. Merged 250+ pull requests in a two-month launch window. |
 | 2025&#8209;02&nbsp;to 2025&#8209;08 | **Front-end Developer**, Empowered Futures, Calgary, AB<br>Turned wireframes into accessible React components, raising accessibility scores to 98%. Tuned queries with GraphQL and Prisma and containerized the app with Docker. |
