@@ -14,7 +14,7 @@
 
 **Daniel Nguyen**, software engineer in Calgary, AB. I build web apps and AI-powered tools, from the 3D interface down to the database.
 Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, GraphQL, three.js, Drizzle, Docker.  
-**Open to software engineering roles.** [Get in touch](https://daniel-nguyen.dev/#contact) or reach me on [LinkedIn](https://www.linkedin.com/in/dinhanh-nguyen/).
+**Open to software engineering roles.** [Get in touch](https://daniel-nguyen.dev/#contact), see my [résumé](https://daniel-nguyen.dev/DanielNguyen_Resume.pdf), or reach me on [LinkedIn](https://www.linkedin.com/in/dinhanh-nguyen/).
 
 <br>
 
@@ -54,9 +54,3 @@ Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, Graph
 | 2025-02 to 2025-08 | **Front-end Developer**, Empowered Futures, Calgary, AB<br>Turned wireframes into accessible React components, raising accessibility scores to 98%. Tuned queries with GraphQL and Prisma and containerized the app with Docker. |
 | 2024-11 to 2025-07 | **Full-stack Developer**, New Idea Machine, Calgary, AB<br>Built a real-time contractor management system with React and Firebase, and a reusable component library that improved frontend performance by 30%. |
 | 2024-08 to 2025-01 | **Web Developer**, Inclucity Calgary, Calgary, AB<br>Redesigned the organization's website for mobile and cross-browser support, to WCAG accessibility standards. |
-
-<br>
-
-<p align="center">
-  <sub><a href="https://daniel-nguyen.dev">daniel-nguyen.dev</a> · <a href="https://www.linkedin.com/in/dinhanh-nguyen/">LinkedIn</a> · <a href="https://daniel-nguyen.dev/DanielNguyen_Resume.pdf">Resume</a> · set in Geist Mono, drawn by <a href=".github/readme">.github/readme</a></sub>
-</p>
