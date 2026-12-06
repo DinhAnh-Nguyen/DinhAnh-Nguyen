@@ -11,7 +11,7 @@
 
 **Daniel Nguyen**, software engineer in Calgary, AB. I build web apps and AI-powered tools, from the 3D interface down to the database.
 Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, GraphQL, three.js, Drizzle, Docker.  
-**Open to software engineering roles.** [Get in touch](https://daniel-nguyen.dev/#contact), see my [résumé](https://daniel-nguyen.dev/DanielNguyen_Resume.pdf), or reach me on [LinkedIn](https://www.linkedin.com/in/dinhanh-nguyen/).
+**Open to software engineering roles.** [Get in touch](https://daniel-nguyen.dev/#contact), see my [resume](https://daniel-nguyen.dev/DanielNguyen_Resume.pdf), or reach me on [LinkedIn](https://www.linkedin.com/in/dinhanh-nguyen/).
 
 <br>
 
