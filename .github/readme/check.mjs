@@ -13,8 +13,7 @@ for (const tag of imgs) {
   const src = tag.match(/src="([^"]+)"/)?.[1];
   const alt = tag.match(/alt="([^"]*)"/)?.[1];
   if (!src) { problems.push(`image without src: ${tag}`); continue; }
-  // spacer-* images only hold a column open, so they are decorative and take alt=""
-  if (!alt?.trim() && !src.includes("/spacer-")) problems.push(`${src}: missing alt text`);
+  if (!alt?.trim()) problems.push(`${src}: missing alt text`);
   if (/^https?:/.test(src)) continue;
   const file = new URL(src.split("?")[0], root);
   if (!existsSync(file)) { problems.push(`${src}: file missing (run npm run build)`); continue; }
