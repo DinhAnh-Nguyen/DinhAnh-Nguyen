@@ -39,7 +39,7 @@ Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, Graph
   </picture>
 </a>
 
-**[Impact Tracker](https://daniel-nguyen.dev/projects/impact-tracker/)** (2026): a webhook service that turns Linear tickets and merged GitHub pull requests into a Postgres record of what a team shipped. *TypeScript, Express 5, Drizzle ORM, PostgreSQL.*
+**[Impact Tracker](https://daniel-nguyen.dev/projects/impact-tracker/)** (2026, [code](https://github.com/DinhAnh-Nguyen/impact-tracker)): a webhook service that turns Linear tickets and merged GitHub pull requests into a Postgres record of what a team shipped. *TypeScript, Express 5, Drizzle ORM, PostgreSQL.*
 
 <br>
 
