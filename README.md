@@ -5,11 +5,11 @@
   </picture>
 </a>
 
-<p align="center">
-  <a href="https://daniel-nguyen.dev"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-site-light.svg"><img alt="daniel-nguyen.dev" src="assets/readme/btn-site.svg" height="44"></picture></a>
-  <a href="https://daniel-nguyen.dev/DanielNguyen_Resume.pdf"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-resume-light.svg"><img alt="Resume (PDF)" src="assets/readme/btn-resume.svg" height="44"></picture></a>
-  <a href="https://www.linkedin.com/in/dinhanh-nguyen/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-linkedin-light.svg"><img alt="LinkedIn" src="assets/readme/btn-linkedin.svg" height="44"></picture></a>
-  <a href="https://daniel-nguyen.dev/#contact"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-contact-light.svg"><img alt="Get in touch" src="assets/readme/btn-contact.svg" height="44"></picture></a>
+<p>
+  <a href="https://daniel-nguyen.dev"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-site-light.svg"><img alt="daniel-nguyen.dev" src="assets/readme/btn-site.svg" width="24%"></picture></a>
+  <a href="https://daniel-nguyen.dev/DanielNguyen_Resume.pdf"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-resume-light.svg"><img alt="Resume (PDF)" src="assets/readme/btn-resume.svg" width="24%"></picture></a>
+  <a href="https://www.linkedin.com/in/dinhanh-nguyen/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-linkedin-light.svg"><img alt="LinkedIn" src="assets/readme/btn-linkedin.svg" width="24%"></picture></a>
+  <a href="https://daniel-nguyen.dev/#contact"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-contact-light.svg"><img alt="Get in touch" src="assets/readme/btn-contact.svg" width="24%"></picture></a>
 </p>
 
 **Daniel Nguyen**, software engineer in Calgary, AB. I build web apps and AI-powered tools, from the 3D interface down to the database.

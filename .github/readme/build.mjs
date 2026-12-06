@@ -49,25 +49,24 @@ function drawHero() {
     "}));",
   ];
   const back = code
-    .map((l, i) => (l && 96 + i * 17 < 356 ? `<text x="560" y="${96 + i * 17}">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text>` : ""))
+    .map((l, i) => (l && 96 + i * 17 < 356 ? `<text x="640" y="${96 + i * 17}">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text>` : ""))
     .join("");
   parts.push(`<g ${MONO} font-size="11" fill="${C.fg}" opacity=".07" xml:space="preserve">${back}</g>`);
 
   // frame
   parts.push(line(0, 64, W, 64, C.rule), line(0, 368, W, 368, C.rule));
-  parts.push(cross(24, 64, C.fg), cross(976, 64, C.fg), cross(24, 368, C.fg), cross(976, 368, C.fg));
 
   // top bar
-  parts.push(d.text("DN", { x: 48, y: 42, size: 15, weight: "semibold", track: 0.06, fill: C.fg }));
-  parts.push(d.text("_", { x: 48 + measure("DN", { size: 15, weight: "semibold", track: 0.06 }) + 1, y: 42, size: 15, weight: "semibold", fill: C.mark, cls: "cur" }));
-  parts.push(d.text("DANIEL-NGUYEN.DEV", { x: 952, y: 41, size: 12, track: 0.08, fill: C.muted, anchor: "end" }));
+  parts.push(d.text("DN", { x: 0, y: 42, size: 15, weight: "semibold", track: 0.06, fill: C.fg }));
+  parts.push(d.text("_", { x: measure("DN", { size: 15, weight: "semibold", track: 0.06 }) + 1, y: 42, size: 15, weight: "semibold", fill: C.mark, cls: "cur" }));
+  parts.push(d.text("DANIEL-NGUYEN.DEV", { x: W, y: 41, size: 12, track: 0.08, fill: C.muted, anchor: "end" }));
 
   // eyebrow and name
-  parts.push(d.text(hero.eyebrow, { x: 48, y: 118, size: 14, fill: C.muted }));
-  parts.push(d.text("_", { x: 48 + measure(hero.eyebrow, { size: 14 }) + 2, y: 118, size: 14, fill: C.mark, cls: "cur" }));
+  parts.push(d.text(hero.eyebrow, { x: 0, y: 118, size: 14, fill: C.muted }));
+  parts.push(d.text("_", { x: measure(hero.eyebrow, { size: 14 }) + 2, y: 118, size: 14, fill: C.mark, cls: "cur" }));
   const name = { size: 100, weight: "semibold", track: -0.035, fill: C.fg };
-  parts.push(d.text(hero.first, { ...name, x: 44, y: 226 }));
-  parts.push(d.text(hero.last, { ...name, x: 44, y: 321 }));
+  parts.push(d.text(hero.first, { ...name, x: -4, y: 226 }));
+  parts.push(d.text(hero.last, { ...name, x: -4, y: 321 }));
 
   // ticker band
   const tick = { size: 12, track: 0.08 };
@@ -95,17 +94,19 @@ function drawHero() {
 // ---------------------------------------------------------------- buttons
 
 function drawButtons() {
+  // all four share one size so the row spreads evenly at width="24%" in the README
+  const w = 240, h = 44;
+  const t = { size: 13, track: 0.06, weight: "medium" };
   for (const b of buttons) {
-    const t = { size: 13, track: 0.06, weight: "medium" };
     const label = b.label.toUpperCase();
     const tw = measure(label, t);
-    const w = Math.ceil(22 + tw + 12 + 10 + 20), h = 44;
+    const x0 = (w - (tw + 12 + 10)) / 2; // centre label + arrow
     const d = new Doc(w, h, b.label);
     const fg = b.primary ? T.paper : C.fg;
     const box = b.primary
       ? rect(0, 0, w, h, `fill="${T.accent}"`)
       : rect(0.75, 0.75, w - 1.5, h - 1.5, `fill="${C.bg}" stroke="${C.fg}" stroke-width="1.5"`);
-    save(b.file, d.render(box + d.text(label, { ...t, x: 22, y: 27, fill: fg }) + arrow(22 + tw + 12, 17, 10, fg, 1.6)));
+    save(b.file, d.render(box + d.text(label, { ...t, x: x0, y: 27, fill: fg }) + arrow(x0 + tw + 12, 17, 10, fg, 1.6)));
   }
 }
 
