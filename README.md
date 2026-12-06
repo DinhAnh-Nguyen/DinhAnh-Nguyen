@@ -50,7 +50,7 @@ Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, Graph
 
 | When | Role |
 | --- | --- |
-| 2025-08 to 2026-10 | **Software Developer**, Webvar/MaxTech, Calgary, AB<br>Led the ground-up build of Helm, a multi-tenant security control plane on CrowdStrike Falcon, with React 19, Hono, tRPC 11 and Drizzle. Merged 250+ pull requests in a two-month launch window. |
-| 2025-02 to 2025-08 | **Front-end Developer**, Empowered Futures, Calgary, AB<br>Turned wireframes into accessible React components, raising accessibility scores to 98%. Tuned queries with GraphQL and Prisma and containerized the app with Docker. |
-| 2024-11 to 2025-07 | **Full-stack Developer**, New Idea Machine, Calgary, AB<br>Built a real-time contractor management system with React and Firebase, and a reusable component library that improved frontend performance by 30%. |
-| 2024-08 to 2025-01 | **Web Developer**, Inclucity Calgary, Calgary, AB<br>Redesigned the organization's website for mobile and cross-browser support, to WCAG accessibility standards. |
+| 2025-08&nbsp;to&nbsp;2026-10 | **Software Developer**, Webvar/MaxTech, Calgary, AB<br>Led the ground-up build of Helm, a multi-tenant security control plane on CrowdStrike Falcon, with React 19, Hono, tRPC 11 and Drizzle. Merged 250+ pull requests in a two-month launch window. |
+| 2025-02&nbsp;to&nbsp;2025-08 | **Front-end Developer**, Empowered Futures, Calgary, AB<br>Turned wireframes into accessible React components, raising accessibility scores to 98%. Tuned queries with GraphQL and Prisma and containerized the app with Docker. |
+| 2024-11&nbsp;to&nbsp;2025-07 | **Full-stack Developer**, New Idea Machine, Calgary, AB<br>Built a real-time contractor management system with React and Firebase, and a reusable component library that improved frontend performance by 30%. |
+| 2024-08&nbsp;to&nbsp;2025-01 | **Web Developer**, Inclucity Calgary, Calgary, AB<br>Redesigned the organization's website for mobile and cross-browser support, to WCAG accessibility standards. |
