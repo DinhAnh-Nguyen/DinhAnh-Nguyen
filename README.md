@@ -1,15 +1,15 @@
 <a href="https://daniel-nguyen.dev">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/readme/hero-light.svg?v=ee6c0ad4">
+    <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/readme/hero-m-light.svg?v=935e2feb"><source media="(max-width: 767px)" srcset="assets/readme/hero-m.svg?v=f99ed9c1"><source media="(prefers-color-scheme: light)" srcset="assets/readme/hero-light.svg?v=ee6c0ad4">
     <img alt="Daniel Nguyen, software engineer in Calgary." src="assets/readme/hero.svg?v=f2bbf434" width="100%">
   </picture>
 </a>
 
 <p>
-  <a href="https://daniel-nguyen.dev"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-site-light.svg?v=4da395fc"><img alt="daniel-nguyen.dev" src="assets/readme/btn-site.svg?v=4da395fc" width="23.5%"></picture></a>
-  <a href="https://daniel-nguyen.dev/DanielNguyen_Resume.pdf"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-resume-light.svg?v=5d99a54f"><img alt="Resume (PDF)" src="assets/readme/btn-resume.svg?v=1cbeeb89" width="23.5%"></picture></a>
-  <a href="https://www.linkedin.com/in/dinhanh-nguyen/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-linkedin-light.svg?v=ecf538c4"><img alt="LinkedIn" src="assets/readme/btn-linkedin.svg?v=d37d862a" width="23.5%"></picture></a>
-  <a href="https://daniel-nguyen.dev/#contact"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-contact-light.svg?v=bee82459"><img alt="Get in touch" src="assets/readme/btn-contact.svg?v=795f888f" width="23.5%"></picture></a>
+  <a href="https://daniel-nguyen.dev"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/readme/btn-site-m-light.svg?v=a0c54257"><source media="(max-width: 767px)" srcset="assets/readme/btn-site-m.svg?v=a0c54257"><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-site-light.svg?v=4da395fc"><img alt="daniel-nguyen.dev" src="assets/readme/btn-site.svg?v=4da395fc" width="23.5%"></picture></a>
+  <a href="https://daniel-nguyen.dev/DanielNguyen_Resume.pdf"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/readme/btn-resume-m-light.svg?v=c935b41f"><source media="(max-width: 767px)" srcset="assets/readme/btn-resume-m.svg?v=a11da2a9"><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-resume-light.svg?v=5d99a54f"><img alt="Resume (PDF)" src="assets/readme/btn-resume.svg?v=1cbeeb89" width="23.5%"></picture></a>
+  <a href="https://www.linkedin.com/in/dinhanh-nguyen/"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/readme/btn-linkedin-m-light.svg?v=0fac608c"><source media="(max-width: 767px)" srcset="assets/readme/btn-linkedin-m.svg?v=ad69b803"><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-linkedin-light.svg?v=ecf538c4"><img alt="LinkedIn" src="assets/readme/btn-linkedin.svg?v=d37d862a" width="23.5%"></picture></a>
+  <a href="https://daniel-nguyen.dev/#contact"><picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/readme/btn-contact-m-light.svg?v=2729e599"><source media="(max-width: 767px)" srcset="assets/readme/btn-contact-m.svg?v=74a6fa30"><source media="(prefers-color-scheme: light)" srcset="assets/readme/btn-contact-light.svg?v=bee82459"><img alt="Get in touch" src="assets/readme/btn-contact.svg?v=795f888f" width="23.5%"></picture></a>
 </p>
 
 **Daniel Nguyen**, software engineer in Calgary, AB. I build web apps and AI-powered tools, from the 3D interface down to the database.
@@ -19,14 +19,14 @@ Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, Graph
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/heading-work-light.svg?v=ac1cafcf">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/readme/heading-work-m-light.svg?v=bcf633af"><source media="(max-width: 767px)" srcset="assets/readme/heading-work-m.svg?v=b90a578f"><source media="(prefers-color-scheme: light)" srcset="assets/readme/heading-work-light.svg?v=ac1cafcf">
   <img alt="01 / 02. Selected work." src="assets/readme/heading-work.svg?v=f28ac80b" width="100%">
 </picture>
 
 <a href="https://daniel-nguyen.dev/projects/connecton/">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/readme/card-connecton-light.svg?v=a21be232">
-    <img alt="Connecton project card with a drawing of its isometric city." src="assets/readme/card-connecton.svg?v=f9ad9d24" width="100%">
+    <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/readme/card-connecton-m-light.svg?v=a5289d8b"><source media="(max-width: 767px)" srcset="assets/readme/card-connecton-m.svg?v=6fcfb360"><source media="(prefers-color-scheme: light)" srcset="assets/readme/card-connecton-light.svg?v=3159df6b">
+    <img alt="Connecton project card with a drawing of its isometric city." src="assets/readme/card-connecton.svg?v=13d0ce30" width="100%">
   </picture>
 </a>
 
@@ -34,8 +34,8 @@ Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, Graph
 
 <a href="https://daniel-nguyen.dev/projects/impact-tracker/">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/readme/card-impact-tracker-light.svg?v=d04c555a">
-    <img alt="Impact Tracker project card with a diagram of its webhook pipeline." src="assets/readme/card-impact-tracker.svg?v=cc553c88" width="100%">
+    <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/readme/card-impact-tracker-m-light.svg?v=dee4ea6d"><source media="(max-width: 767px)" srcset="assets/readme/card-impact-tracker-m.svg?v=a91e4047"><source media="(prefers-color-scheme: light)" srcset="assets/readme/card-impact-tracker-light.svg?v=887acb4e">
+    <img alt="Impact Tracker project card with a diagram of its webhook pipeline." src="assets/readme/card-impact-tracker.svg?v=43a2e3d0" width="100%">
   </picture>
 </a>
 
@@ -44,7 +44,7 @@ Stack: TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Supabase, Graph
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/heading-experience-light.svg?v=74718c6a">
+  <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/readme/heading-experience-m-light.svg?v=1df348e9"><source media="(max-width: 767px)" srcset="assets/readme/heading-experience-m.svg?v=0364ef21"><source media="(prefers-color-scheme: light)" srcset="assets/readme/heading-experience-light.svg?v=74718c6a">
   <img alt="02 / 02. Experience." src="assets/readme/heading-experience.svg?v=53807319" width="100%">
 </picture>
 

@@ -189,6 +189,16 @@ function pipeline(d, x0, y0) {
   ].join("");
 }
 
+// a project's figure on its cream plate, 262×204 at the origin
+function figurePlate(d, p, i) {
+  const fw = 262, fh = 204;
+  return [
+    rect(0, 0, fw, fh, `fill="${T.plate}" stroke="${T.ink}" stroke-width="1.4"`),
+    d.text(`FIG. ${String(i + 1).padStart(2, "0")}`, { x: 12, y: 20, size: 10, track: 0.08, fill: T.mutedInk }),
+    p.figure === "city" ? city(d, fw / 2, 74) : pipeline(d, 15, 36),
+  ].join("");
+}
+
 // ---------------------------------------------------------------- project cards
 
 function drawCard(p, i) {
@@ -203,24 +213,127 @@ function drawCard(p, i) {
   parts.push(d.text("CASE STUDY", { ...cta, x: 150, y: 112, fill: C.muted }));
   parts.push(arrow(150 + measure("CASE STUDY", cta) + 10, 103, 9, C.muted, 1.4));
 
-  // figure plate
-  const fx = W - 262 - 1, fy = 24, fw = 262, fh = 204;
-  parts.push(rect(fx, fy, fw, fh, `fill="${T.plate}" stroke="${T.ink}" stroke-width="1.4"`));
-  parts.push(d.text(`FIG. ${String(i + 1).padStart(2, "0")}`, { x: fx + 12, y: fy + 20, size: 10, track: 0.08, fill: T.mutedInk }));
-  parts.push(p.figure === "city" ? city(d, fx + fw / 2, fy + 74) : pipeline(d, fx + 15, fy + 36));
+  parts.push(`<g transform="translate(${W - 263} 24)">${figurePlate(d, p, i)}</g>`);
   save(p.file, d.render(parts.join("")));
 }
 
+// ---------------------------------------------------------------- phone layouts
+// Phones get their own drawings (swapped in by <source media="(max-width: 767px)"> in
+// the README): narrower canvases with larger type, so text stays legible at ~340px.
+
+const PW = 600;
+
+function ticker(d, y, size, width) {
+  const tick = { size, track: 0.08 };
+  const sep = "  /  ";
+  let tx = 0;
+  const seq = [];
+  for (const item of hero.ticker) {
+    const label = item.toUpperCase();
+    seq.push(d.text(label, { ...tick, x: tx, y, fill: C.fg }));
+    tx += measure(label, tick) + tick.track * size;
+    seq.push(d.text(sep, { ...tick, x: tx, y, fill: C.muted }));
+    tx += measure(sep, tick) + tick.track * size;
+  }
+  const seqW = Math.round(tx);
+  return { seqW, svg: `<g class="tick"><g>${seq.join("")}</g><g transform="translate(${seqW} 0)">${seq.join("")}</g><g transform="translate(${seqW * 2} 0)">${seq.join("")}</g></g>` };
+}
+
+function drawHeroPhone() {
+  const H = 512;
+  const d = new Doc(PW, H, "Daniel Nguyen, software engineer");
+  const parts = [rect(0, 0, PW, H, `fill="${C.bg}"`), line(0, 64, PW, 64, C.rule), line(0, 452, PW, 452, C.rule)];
+  const brand = { size: 22, weight: "semibold", track: 0.06 };
+  parts.push(d.text("DN", { ...brand, x: 0, y: 42, fill: C.fg }));
+  parts.push(d.text("_", { ...brand, track: 0, x: measure("DN", brand) + 2, y: 42, fill: C.mark, cls: "cur" }));
+  parts.push(d.text("DANIEL-NGUYEN.DEV", { x: PW, y: 40, size: 16, track: 0.08, fill: C.muted, anchor: "end" }));
+  parts.push(d.text(hero.eyebrow, { x: 0, y: 128, size: 22, fill: C.muted }));
+  parts.push(d.text("_", { x: measure(hero.eyebrow, { size: 22 }) + 3, y: 128, size: 22, fill: C.mark, cls: "cur" }));
+  const name = { size: 150, weight: "semibold", track: -0.035, fill: C.fg };
+  parts.push(d.text(hero.first, { ...name, x: -6, y: 282 }));
+  parts.push(d.text(hero.last, { ...name, x: -6, y: 424 }));
+  const t = ticker(d, 491, 17, PW);
+  parts.push(`<clipPath id="band"><rect x="0" y="453" width="${PW}" height="${H - 453}"/></clipPath><g clip-path="url(#band)">${t.svg}</g>`);
+  d.css =
+    `@keyframes blink{50%{opacity:0}}.cur{animation:blink 1.1s steps(1) infinite}` +
+    `@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-${t.seqW}px)}}.tick{animation:tick 40s linear infinite}` +
+    NO_MOTION;
+  save("hero", d.render(parts.join("")));
+}
+
+function drawButtonsPhone() {
+  // same 240-wide box as desktop (the README fixes the width), taller, with short labels
+  const w = 240, h = 104;
+  const t = { size: 30, track: 0.04, weight: "medium" };
+  for (const b of buttons) {
+    const label = b.short.toUpperCase();
+    const tw = measure(label, t);
+    const x0 = (w - (tw + 14 + 20)) / 2;
+    const d = new Doc(w, h, b.label);
+    const fg = b.primary ? T.paper : C.fg;
+    const box = b.primary
+      ? rect(0, 0, w, h, `fill="${T.accent}"`)
+      : rect(1.5, 1.5, w - 3, h - 3, `fill="${C.bg}" stroke="${C.fg}" stroke-width="3"`);
+    save(b.file, d.render(box + d.text(label, { ...t, x: x0, y: 63, fill: fg }) + arrow(x0 + tw + 14, 42, 20, fg, 3)));
+  }
+}
+
+function drawHeadPhone(file, { n, of, title }) {
+  const H = 150;
+  const d = new Doc(PW, H, title);
+  const lab = { size: 22, track: 0.08 };
+  const num = String(n).padStart(2, "0");
+  const tail = ` / ${String(of).padStart(2, "0")}`;
+  const nw = measure(num, { ...lab, weight: "semibold" }) + lab.track * lab.size;
+  const lw = nw + measure(tail, lab);
+  const parts = [
+    rect(0, 0, PW, H, `fill="${C.bg}"`),
+    d.text(num, { ...lab, weight: "semibold", x: 0, y: 46, fill: C.mark }),
+    d.text(tail, { ...lab, x: nw, y: 46, fill: C.muted }),
+    line(lw + 16, 38.5, PW, 38.5, C.rule),
+    d.text(title.toUpperCase(), { x: -5, y: 128, size: 72, weight: "semibold", track: -0.035, fill: C.fg }),
+  ];
+  save(file, d.render(parts.join("")));
+}
+
+function drawCardPhone(p, i) {
+  const k = (PW - 2) / 262; // figure spans the full width
+  const fy = 176;
+  const H = Math.ceil(fy + 204 * k + 32);
+  const d = new Doc(PW, H, `${p.title} project card`);
+  const parts = [rect(0, 0, PW, H, `fill="${C.bg}"`), line(0, H - 1, PW, H - 1, C.rule, 2)];
+  parts.push(d.text(p.added, { x: 0, y: 40, size: 20, track: 0.06, fill: C.mark }));
+  parts.push(d.text(p.title.toUpperCase(), { x: -2, y: 104, size: 48, weight: "semibold", track: -0.02, fill: C.fg }));
+  parts.push(arrow(PW - 34, 66, 30, C.fg, 3));
+  const cta = { size: 18, track: 0.08, weight: "medium" };
+  parts.push(d.text("CASE STUDY", { ...cta, x: 0, y: 146, fill: C.muted }));
+  parts.push(arrow(measure("CASE STUDY", cta) + 12, 133, 13, C.muted, 2));
+  parts.push(`<g transform="translate(1 ${fy}) scale(${+k.toFixed(4)})">${figurePlate(d, p, i)}</g>`);
+  save(p.file, d.render(parts.join("")));
+}
+
+// ---------------------------------------------------------------- draw everything
+// four variants per image: dark/light × desktop/phone
+
 for (const [name, theme] of Object.entries(THEMES)) {
   C = theme;
-  SUFFIX = name === "dark" ? "" : "-light";
+  const light = name === "dark" ? "" : "-light";
+
+  SUFFIX = light;
   drawHero();
   drawButtons();
   drawHead("heading-work", { n: 1, of: 2, title: "Selected work" });
   drawHead("heading-experience", { n: 2, of: 2, title: "Experience" });
   projects.forEach(drawCard);
+
+  SUFFIX = "-m" + light;
+  drawHeroPhone();
+  drawButtonsPhone();
+  drawHeadPhone("heading-work", { n: 1, of: 2, title: "Selected work" });
+  drawHeadPhone("heading-experience", { n: 2, of: 2, title: "Experience" });
+  projects.forEach(drawCardPhone);
 }
-console.log("drew", 2 * (1 + buttons.length + 2 + projects.length), "images into assets/readme/");
+console.log("drew", 4 * (1 + buttons.length + 2 + projects.length), "images into assets/readme/");
 
 // GitHub caches README images for minutes under the same URL, so a changed image can
 // show up stale next to a new README. Stamp each image link with a hash of the file's
