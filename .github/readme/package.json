@@ -1,0 +1,14 @@
+{
+  "name": "profile-readme",
+  "private": true,
+  "type": "module",
+  "description": "Draws the profile README images in the daniel-nguyen.dev style",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "geist": "^1.9.1",
+    "opentype.js": "^2.0.0"
+  }
+}
