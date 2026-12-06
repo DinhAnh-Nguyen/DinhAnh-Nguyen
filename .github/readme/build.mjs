@@ -96,18 +96,18 @@ function drawHero() {
 
 function drawButtons() {
   // all four share one size so the row spreads evenly at width="24%" in the README
-  const w = 240, h = 44;
-  const t = { size: 13, track: 0.06, weight: "medium" };
+  const w = 240, h = 56;
+  const t = { size: 16, track: 0.06, weight: "medium" };
   for (const b of buttons) {
     const label = b.label.toUpperCase();
     const tw = measure(label, t);
-    const x0 = (w - (tw + 12 + 10)) / 2; // centre label + arrow
+    const x0 = (w - (tw + 14 + 12)) / 2; // centre label + arrow
     const d = new Doc(w, h, b.label);
     const fg = b.primary ? T.paper : C.fg;
     const box = b.primary
       ? rect(0, 0, w, h, `fill="${T.accent}"`)
       : rect(0.75, 0.75, w - 1.5, h - 1.5, `fill="${C.bg}" stroke="${C.fg}" stroke-width="1.5"`);
-    save(b.file, d.render(box + d.text(label, { ...t, x: x0, y: 27, fill: fg }) + arrow(x0 + tw + 12, 17, 10, fg, 1.6)));
+    save(b.file, d.render(box + d.text(label, { ...t, x: x0, y: 34, fill: fg }) + arrow(x0 + tw + 14, 22, 12, fg, 1.8)));
   }
 }
 
