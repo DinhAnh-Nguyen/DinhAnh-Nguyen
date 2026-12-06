@@ -1,6 +1,7 @@
 // Draws every image the profile README uses into assets/readme/.
 // Run: npm install && npm run build
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { Doc, T, W, measure, wrap, cross, crosses, arrow, rect, line } from "./lib.mjs";
 import { hero, buttons, projects } from "./content.mjs";
 
@@ -220,3 +221,18 @@ for (const [name, theme] of Object.entries(THEMES)) {
   projects.forEach(drawCard);
 }
 console.log("drew", 2 * (1 + buttons.length + 2 + projects.length), "images into assets/readme/");
+
+// GitHub caches README images for minutes under the same URL, so a changed image can
+// show up stale next to a new README. Stamp each image link with a hash of the file's
+// contents: when the drawing changes, the URL changes, and browsers fetch it fresh.
+{
+  const root = new URL("../../", import.meta.url);
+  const readmeUrl = new URL("README.md", root);
+  const before = readFileSync(readmeUrl, "utf8");
+  const after = before.replace(/(src|srcset)="(assets\/readme\/[^"?]+\.svg)(\?v=[0-9a-f]+)?"/g, (_, attr, path) => {
+    const hash = createHash("sha256").update(readFileSync(new URL(path, root))).digest("hex").slice(0, 8);
+    return `${attr}="${path}?v=${hash}"`;
+  });
+  if (after !== before) writeFileSync(readmeUrl, after);
+  console.log(after !== before ? "updated README image links" : "README image links already current");
+}

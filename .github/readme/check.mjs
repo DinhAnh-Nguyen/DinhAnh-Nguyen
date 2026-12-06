@@ -15,7 +15,7 @@ for (const tag of imgs) {
   if (!src) { problems.push(`image without src: ${tag}`); continue; }
   if (!alt?.trim()) problems.push(`${src}: missing alt text`);
   if (/^https?:/.test(src)) continue;
-  const file = new URL(src, root);
+  const file = new URL(src.split("?")[0], root);
   if (!existsSync(file)) { problems.push(`${src}: file missing (run npm run build)`); continue; }
   const svg = readFileSync(file, "utf8");
   const kb = statSync(file).size / 1024;
@@ -30,7 +30,7 @@ for (const tag of imgs) {
 
 // every light-theme <source> must exist too
 for (const [, src] of readme.matchAll(/srcset="([^"]+)"/g)) {
-  if (!existsSync(new URL(src, root))) problems.push(`${src}: file missing (run npm run build)`);
+  if (!existsSync(new URL(src.split("?")[0], root))) problems.push(`${src}: file missing (run npm run build)`);
 }
 
 for (const [, href] of readme.matchAll(/href="([^"]+)"/g)) {
